@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useApi } from '../hooks/useApi'
 import { PlayerTable } from '../components/PlayerTable'
 import { PlayerModal } from '../components/PlayerModal'
 import type { Player } from '../types'
 
 export function Players() {
+  useEffect(() => { document.title = 'FPL Analytics | Players' }, [])
   const { data, loading, error } = useApi<Player[]>('/api/players')
   const [selected, setSelected] = useState<Player | null>(null)
 

@@ -17,6 +17,7 @@ function relativeTime(iso: string): string {
 }
 
 export function Squad() {
+  useEffect(() => { document.title = 'FPL Analytics | Squad Builder' }, [])
   const [squad, setSquad] = useState<SquadResult | null>(null)
   const [lastGenerated, setLastGenerated] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)

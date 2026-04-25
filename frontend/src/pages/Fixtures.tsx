@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Calendar } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import type { FixturesData, Fixture, TickerEntry } from '../types'
@@ -75,6 +76,7 @@ function FixtureCard({ fixture }: { fixture: Fixture }) {
 }
 
 export function Fixtures() {
+  useEffect(() => { document.title = 'FPL Analytics | Fixtures' }, [])
   const { data, loading, error } = useApi<FixturesData>('/api/fixtures')
 
   return (

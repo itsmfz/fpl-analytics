@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Search, ChevronDown } from 'lucide-react'
 import { useApi } from '../hooks/useApi'
 import { AnalysisCard } from '../components/AnalysisCard'
@@ -7,6 +7,7 @@ import type { Player, AnalysisResult } from '../types'
 import { POSITION_LABELS, POSITION_COLORS } from '../types'
 
 export function Analysis() {
+  useEffect(() => { document.title = 'FPL Analytics | Analysis' }, [])
   const { data: players, loading: playersLoading } = useApi<Player[]>('/api/players')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Player | null>(null)

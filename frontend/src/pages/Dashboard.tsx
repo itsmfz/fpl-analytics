@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Shield, Users, Brain, Calendar, ArrowRight } from 'lucide-react'
 import {
@@ -20,6 +20,7 @@ function relativeTime(iso: string): string {
 }
 
 export function Dashboard() {
+  useEffect(() => { document.title = 'FPL Analytics | Dashboard' }, [])
   const { data: predictions, loading: predsLoading } = useApi<Prediction[]>('/api/predictions')
   const { data: meta, loading: metaLoading } = useApi<MetaInfo>('/api/meta')
   const { data: status } = useApi<StatusInfo>('/api/status')
