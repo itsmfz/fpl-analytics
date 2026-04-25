@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base:     #0a0a0a;
+  --color-card:     #111111;
+  --color-elevated: #1a1a1a;
+  --color-teal:     #14b8a6;
+  --color-teal-dim: #0d9488;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #root { display: flex; min-height: 100vh; width: 100%; }
+
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #111111; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #444; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.22s ease both;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1a1a1a 25%, #242424 50%, #1a1a1a 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+.pitch-bg {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 49px,
+      rgba(255,255,255,0.04) 49px,
+      rgba(255,255,255,0.04) 50px
+    ),
+    linear-gradient(180deg, #064e3b 0%, #065f46 40%, #064e3b 100%);
+}

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlite3 fpl.db \"ALTER TABLE players ADD COLUMN code INTEGER;\")"
+    ]
+  }
+}
